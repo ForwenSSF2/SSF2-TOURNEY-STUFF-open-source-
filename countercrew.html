@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Scoreboard équipes</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+}
+
+.container {
+    display: flex;
+    height: calc(100vh - 90px);
+}
+
+.team {
+    flex: 1;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.team h2 input {
+    width: 65%;
+    font-size: 22px;
+    text-align: center;
+}
+
+.color-picker {
+    margin-left: 10px;
+}
+
+.players input {
+    width: 100%;
+    margin: 4px 0;
+    padding: 6px;
+}
+
+.score-box {
+    margin-top: 30px;
+}
+
+.scores-row {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.score-block {
+    width: 45%;
+}
+
+.score {
+    font-size: 48px;
+}
+
+.buttons button {
+    font-size: 20px;
+    margin: 5px;
+    padding: 5px 15px;
+}
+
+.center {
+    width: 180px;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.center button {
+    padding: 10px;
+    font-size: 16px;
+}
+
+/* BOTTOM BARS */
+.bottom {
+    display: flex;
+    height: 90px;
+}
+
+.bar {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.bar span {
+    margin-right: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TEAM A -->
+    <div class="team" id="teamA" style="background:#1e88e5">
+        <h2>
+            <input id="nameA" value="Équipe A" oninput="updateBars()">
+            <input type="color" class="color-picker" value="#1e88e5" onchange="setColor('A', this.value)">
+        </h2>
+
+        <div class="players">
+            <input placeholder="Pseudo 1">
+            <input placeholder="Pseudo 2">
+            <input placeholder="Pseudo 3">
+            <input placeholder="Pseudo 4">
+            <input placeholder="Pseudo 5">
+            <input placeholder="Pseudo 6">
+        </div>
+
+        <div class="score-box">
+            <div class="scores-row">
+
+                <div class="score-block">
+                    Matchs
+                    <div class="score" id="matchA">0</div>
+                    <div class="buttons">
+                        <button onclick="add('matchA',1)">+</button>
+                        <button onclick="add('matchA',-1)">-</button>
+                    </div>
+                </div>
+
+                <div class="score-block">
+                    Sets
+                    <div class="score" id="setA">0</div>
+                    <div class="buttons">
+                        <button onclick="add('setA',1)">+</button>
+                        <button onclick="add('setA',-1)">-</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="center">
+        <h2>VS</h2>
+        <button onclick="resetAll()">RESET</button>
+    </div>
+
+    <!-- TEAM B -->
+    <div class="team" id="teamB" style="background:#e53935">
+        <h2>
+            <input id="nameB" value="Équipe B" oninput="updateBars()">
+            <input type="color" class="color-picker" value="#e53935" onchange="setColor('B', this.value)">
+        </h2>
+
+        <div class="players">
+            <input placeholder="Pseudo 1">
+            <input placeholder="Pseudo 2">
+            <input placeholder="Pseudo 3">
+            <input placeholder="Pseudo 4">
+            <input placeholder="Pseudo 5">
+            <input placeholder="Pseudo 6">
+        </div>
+
+        <div class="score-box">
+            <div class="scores-row">
+
+                <div class="score-block">
+                    Matchs
+                    <div class="score" id="matchB">0</div>
+                    <div class="buttons">
+                        <button onclick="add('matchB',1)">+</button>
+                        <button onclick="add('matchB',-1)">-</button>
+                    </div>
+                </div>
+
+                <div class="score-block">
+                    Sets
+                    <div class="score" id="setB">0</div>
+                    <div class="buttons">
+                        <button onclick="add('setB',1)">+</button>
+                        <button onclick="add('setB',-1)">-</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- BOTTOM BARS -->
+<div class="bottom">
+    <div class="bar" id="barA"></div>
+    <div class="bar" id="barB"></div>
+</div>
+
+<script>
+function add(id, value) {
+    const el = document.getElementById(id);
+    let n = parseInt(el.textContent) + value;
+    if (n < 0) n = 0;
+    el.textContent = n;
+    updateBars();
+}
+
+function resetAll() {
+    ["matchA","setA","matchB","setB"].forEach(id => {
+        document.getElementById(id).textContent = "0";
+    });
+    updateBars();
+}
+
+function setColor(team, color) {
+    document.getElementById("team"+team).style.background = color;
+    document.getElementById("bar"+team).style.background = color;
+}
+
+function updateBars() {
+    barA.innerHTML = `
+        <span>${nameA.value}</span>
+        Matchs : ${matchA.textContent} | Sets : ${setA.textContent}
+    `;
+    barB.innerHTML = `
+        <span>${nameB.value}</span>
+        Matchs : ${matchB.textContent} | Sets : ${setB.textContent}
+    `;
+}
+
+updateBars();
+</script>
+
+</body>
+</html>
